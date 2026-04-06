@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>deMITasse | Renewable Energy Solutions</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script>
+        // Check local storage or system preference on load
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0a0a0a] dark:text-slate-200 antialiased selection:bg-brand-500/30 selection:text-brand-700 dark:selection:text-brand-200 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between glass rounded-2xl px-6 py-4 shadow-2xl transition-all duration-300">
+            <a href="#" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                <img src="images/logo.png" alt="deMITasse Logo" class="h-10 w-auto brightness-0 dark:invert">
+                <span class="text-2xl font-display font-bold bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent">deMitasse</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 nav-links">
+                <a href="#technology" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Technology</a>
+                <a href="#applications" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Applications</a>
+                <a href="#sectors" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sectors</a>
+                
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-white/5 hover:bg-slate-300 dark:hover:bg-white/10 transition-all active:scale-95 group">
+                    <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-600 hidden dark:block group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.071 16.071l.707.707M7.929 7.929l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-700 block dark:hidden group-hover:-rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+
+                <a href="#" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-sm font-semibold rounded-xl transition-all shadow-lg shadow-brand-500/20 active:scale-95">
+                    Contact Us
+                </a>
+            </div>
+
+            <button id="hamburger" class="md:hidden p-2 text-slate-900 dark:text-slate-400 hover:text-brand-600 dark:hover:text-white transition-colors hamburger">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 glass rounded-2xl p-6 flex flex-col gap-4 animate-in fade-in slide-in-from-top-4 duration-300">
+            <a href="#technology" class="text-lg font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Technology</a>
+            <a href="#applications" class="text-lg font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Applications</a>
+            <a href="#sectors" class="text-lg font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sectors</a>
+            <hr class="border-slate-200 dark:border-white/10 my-2">
+            <a href="#" class="w-full py-3 bg-brand-600 text-white text-center font-semibold rounded-xl shadow-lg shadow-brand-500/20">
+                Contact Us
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20 px-6">
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto mb-20">
+            <div class="relative overflow-hidden rounded-[2.5rem] bg-white dark:bg-brand-700 dark:from-brand-900/40 dark:via-[#0a0a0a] dark:to-[#0a0a0a] border border-slate-200 dark:border-white/5 shadow-xl dark:shadow-inner">
+                <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] dark:opacity-20 pointer-events-none"></div>
+                
+                <div class="relative grid md:grid-cols-2 gap-12 items-center p-8 md:p-16">
+                    <div class="space-y-8">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-white text-brand-600 dark:text-white text-xs font-bold tracking-wider uppercase">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                            </span>
+                            Scaling: Grid-Scale Energy Storage
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-display font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white">
+                            Powering the future with <span class="text-brand-600 dark:text-brand-400">clean</span> innovation.
+                        </h1>
+                        <p class="text-xl text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
+                            Specializing in closed-loop, non-combusting thermodynamic cycle engines for power generation and industrial efficiency.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="px-8 py-4 bg-brand-600 dark:bg-white dark:text-brand-600 hover:bg-brand-700 dark:hover:bg-white/90 text-white font-bold rounded-2xl transition-all shadow-xl shadow-brand-600/25 dark:shadow-brand-600/10 active:scale-95 border-white">
+                                Explore Technology
+                            </button>
+                            <button class="px-8 py-4 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-900 dark:text-white font-bold rounded-2xl border border-slate-200 dark:border-white/10 transition-all active:scale-95">
+                                Our Vision
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-brand-500/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="relative aspect-square glass rounded-[2rem] flex items-center justify-center overflow-hidden shadow-2xl group/img">
+                            <img src="images/hero-image.jpg" alt="deMITasse Energies Hero Visual" class="absolute inset-0 w-full h-full object-cover opacity-90 dark:opacity-80 group-hover/img:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-100/50 dark:from-[#0a0a0a]/80 via-transparent to-transparent opacity-60"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Heading -->
+        <div id="technology" class="max-w-7xl mx-auto text-center mb-16 space-y-4">
+            <h2 class="text-4xl md:text-5xl font-display font-bold text-slate-900 dark:text-slate-100">Innovating Thermodynamic Power</h2>
+            <div class="h-1.5 w-24 bg-brand-600 mx-auto rounded-full"></div>
+            <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Founded in 2016 by Vijay Prateik, deMitasse Energies is redefining how low-grade heat is converted into sustainable power.</p>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="max-w-7xl mx-auto space-y-32">
+            <!-- Feature 1: Engines -->
+            <section class="grid md:grid-cols-2 gap-12 md:gap-24 items-center group">
+                <div class="relative order-2 md:order-1">
+                    <div class="absolute -inset-4 bg-brand-500/10 blur-2xl rounded-full opacity-50"></div>
+                    <div class="relative aspect-[4/3] glass rounded-3xl overflow-hidden shadow-xl transform group-hover:-translate-y-2 transition-transform duration-500 flex items-center justify-center">
+                        <video src="images/output.webm" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-90 dark:opacity-80"></video>
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-500/20 to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+                <div class="space-y-6 order-1 md:order-2">
+                    <h3 class="text-3xl font-display font-bold text-slate-900 dark:text-white">Non-Combusting Engines</h3>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Our proprietary thermodynamic cycles utilize low-boiling-point working fluids to convert low-grade waste heat (60°C to 250°C) into electricity without combustion.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold hover:gap-3 transition-all group/link">
+                        Learn about waste heat recovery <span class="group-hover/link:translate-x-1 transition-transform">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Feature 2: Storage -->
+            <section id="applications" class="grid md:grid-cols-2 gap-12 md:gap-24 items-center group">
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-display font-bold text-slate-900 dark:text-slate-100">Grid-Scale Energy Storage</h3>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                        We are building long-duration storage systems that overcome the limitations of traditional electrochemical batteries, providing energy security for hours or days.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold hover:gap-3 transition-all group/link">
+                        Explore storage solutions <span class="group-hover/link:translate-x-1 transition-transform">→</span>
+                    </a>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-brand-500/10 blur-2xl rounded-full opacity-50"></div>
+                    <div class="relative aspect-[4/3] glass rounded-3xl overflow-hidden shadow-xl transform group-hover:-translate-y-2 transition-transform duration-500 flex items-center justify-center group/img">
+                        <img src="images/second.png" alt="deMITasse Energy Storage" class="absolute inset-0 w-full h-full object-cover opacity-90 dark:opacity-80 group-hover/img:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-500/20 to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sectors Information -->
+            <section id="sectors" class="pt-20 border-t border-slate-200 dark:border-white/5">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass p-8 rounded-3xl space-y-4 hover:shadow-2xl transition-shadow duration-300">
+                        <div class="text-brand-600 dark:text-brand-400 font-bold text-sm tracking-widest uppercase">Industrial</div>
+                        <h4 class="text-xl font-bold font-display uppercase text-slate-900 dark:text-slate-100">Waste Recovery</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Enhancing efficiency in textiles and heavy manufacturing by repurposing thermal energy.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl space-y-4 hover:shadow-2xl transition-shadow duration-300">
+                        <div class="text-indigo-600 dark:text-indigo-400 font-bold text-sm tracking-widest uppercase">Defense</div>
+                        <h4 class="text-xl font-bold font-display uppercase text-slate-900 dark:text-slate-100">Submarine Naval Support</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Advanced heat recovery systems engineering for critical naval infrastructure.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl space-y-4 hover:shadow-2xl transition-shadow duration-300">
+                        <div class="text-brand-600 dark:text-brand-400 font-bold text-sm tracking-widest uppercase">Global</div>
+                        <h4 class="text-xl font-bold font-display uppercase text-slate-900 dark:text-slate-100">Energy Access</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Supporting rural electrification through decentralized power generation.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-[#0a0a0a] border-t border-slate-200 dark:border-white/5 pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-2 space-y-6">
+                <a href="#" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                    <img src="images/logo.png" alt="deMITasse Logo" class="h-10 w-auto brightness-0 dark:invert">
+                    <span class="text-2xl font-display font-bold bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent uppercase">deMitasse</span>
+                </a>
+                <p class="text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
+                    deMitasse Energies is a clean-tech innovator specializing in thermodynamic engines. Supported by NSRCEL at IIM Bangalore.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-slate-900 dark:text-white uppercase">Corporate</h4>
+                <ul class="space-y-2 text-slate-600 dark:text-slate-400 text-sm">
+                    <li><a href="#" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Our History</a></li>
+                    <li><a href="#" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Compliance</a></li>
+                    <li><a href="#" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Career Opportunities</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-slate-900 dark:text-white uppercase">Industry</h4>
+                <ul class="space-y-2 text-slate-600 dark:text-slate-400 text-sm">
+                    <li><a href="https://www.linkedin.com/company/demitasse-energies/" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">LinkedIn</a></li>
+                    <li><a href="#" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Technological Papers</a></li>
+                    <li><a href="#" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Clean-Tech Journal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-slate-200 dark:border-white/5 pt-8 flex flex-col md:row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>&copy; 2024 deMitasse Energies Private Limited. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
